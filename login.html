@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DecodeLabs | B2B Logistics Sign In</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Auth CSS Link -->
+  <link rel="stylesheet" href="src/css/login.css">
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="auth-branding">
+      <h1>Decode<span class="highlight">Labs</span></h1>
+      <p>B2B Logistics & Automated Inventory System</p>
+    </div>
+
+    <div class="auth-card">
+      <!-- Alerts -->
+      <div id="auth-alert-banner" class="auth-alert"></div>
+
+      <!-- Form Tabs -->
+      <div class="auth-tabs">
+        <button type="button" id="tab-login" class="auth-tab-btn active">Sign In</button>
+        <button type="button" id="tab-register" class="auth-tab-btn">Register Tenant</button>
+      </div>
+
+      <!-- Login Panel -->
+      <div id="login-panel" class="auth-form-panel active">
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" class="form-input" placeholder="e.g. intern@decodelabs.com" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn-submit">
+            <span>Access Dashboard</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Registration Panel -->
+      <div id="register-panel" class="auth-form-panel">
+        <form id="register-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-company-name">Company Name</label>
+              <input type="text" id="reg-company-name" class="form-input" placeholder="e.g. DecodeLabs Logistics" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-industry">Industry</label>
+              <input type="text" id="reg-industry" class="form-input" placeholder="e.g. Distribution" value="Logistics">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-company-phone">Company Phone</label>
+              <input type="text" id="reg-company-phone" class="form-input" placeholder="+1 (555) 019-2831" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-company-address">Company Address</label>
+              <input type="text" id="reg-company-address" class="form-input" placeholder="42 Innovation Way, Tech District" required>
+            </div>
+          </div>
+          <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.08); margin: 8px 0 16px 0;">
+          <div class="form-group">
+            <label for="reg-user-name">Administrator Username</label>
+            <input type="text" id="reg-user-name" class="form-input" placeholder="e.g. DecodeLabs Intern" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Admin Email Address</label>
+            <input type="email" id="reg-email" class="form-input" placeholder="e.g. intern@decodelabs.com" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Security Password</label>
+            <input type="password" id="reg-password" class="form-input" placeholder="Minimum 6 characters" required>
+          </div>
+          <button type="submit" class="btn-submit">
+            <span>Provision Account</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Offline Sandbox Fallback -->
+      <button type="button" id="btn-sandbox-fallback" class="btn-sandbox" style="display: none;">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle; margin-right:4px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        Enter Offline Demo Sandbox
+      </button>
+
+      <!-- System Status Bar -->
+      <div class="auth-status-bar">
+        <span id="connection-dot" class="status-dot offline"></span>
+        <span id="connection-text">Probing local server connection...</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:3000/api/v1';
+    let isServerOnline = false;
+
+    // Check backend connection on mount
+    async function checkConnection() {
+      const dot = document.getElementById('connection-dot');
+      const text = document.getElementById('connection-text');
+      const sandboxBtn = document.getElementById('btn-sandbox-fallback');
+
+      try {
+        const response = await fetch(`${API_BASE}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: 'probe@check.com', password: 'probe' })
+        });
+        
+        // Even if 401/400 is returned, server is online
+        isServerOnline = true;
+        dot.className = 'status-dot online';
+        text.innerText = 'Connected to Live REST Server';
+        sandboxBtn.style.display = 'none';
+      } catch (error) {
+        isServerOnline = false;
+        dot.className = 'status-dot offline';
+        text.innerText = 'Live Server Offline. Simulation active.';
+        sandboxBtn.style.display = 'flex';
+        showAlert('Express backend is unreachable. You can use the mock sandbox mode.', 'danger');
+      }
+    }
+
+    // Tab Switching Logic
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+    const loginPanel = document.getElementById('login-panel');
+    const registerPanel = document.getElementById('register-panel');
+
+    tabLogin.addEventListener('click', () => {
+      tabLogin.classList.add('active');
+      tabRegister.classList.remove('active');
+      loginPanel.classList.add('active');
+      registerPanel.classList.remove('active');
+      hideAlert();
+    });
+
+    tabRegister.addEventListener('click', () => {
+      tabRegister.classList.add('active');
+      tabLogin.classList.remove('active');
+      registerPanel.classList.add('active');
+      loginPanel.classList.remove('active');
+      hideAlert();
+    });
+
+    // Alert display helper
+    function showAlert(message, type) {
+      const banner = document.getElementById('auth-alert-banner');
+      banner.innerText = message;
+      banner.className = `auth-alert ${type}`;
+    }
+
+    function hideAlert() {
+      const banner = document.getElementById('auth-alert-banner');
+      banner.style.display = 'none';
+    }
+
+    // Handle Login
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert();
+
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+
+      if (!isServerOnline) {
+        // In Offline Sandbox, allow bypass login
+        localStorage.setItem('b2b_mock_mode', 'true');
+        localStorage.setItem('b2b_role', 'Tenant_Admin');
+        localStorage.setItem('b2b_username', 'Mock Administrator');
+        localStorage.setItem('b2b_company', 'DecodeLabs Sandbox LLC');
+        window.location.href = '/';
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || 'Login failed. Please verify credentials.');
+        }
+
+        // Store Token & Session Details
+        localStorage.setItem('b2b_token', result.data.token);
+        localStorage.setItem('b2b_user', JSON.stringify(result.data.user));
+        localStorage.setItem('b2b_tenant', JSON.stringify(result.data.tenant));
+        localStorage.setItem('b2b_mock_mode', 'false');
+
+        showAlert('Access granted! Redirecting...', 'success');
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 800);
+      } catch (err) {
+        showAlert(err.message, 'danger');
+      }
+    });
+
+    // Handle Register
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert();
+
+      if (!isServerOnline) {
+        showAlert('Database server is offline. Account registration is unavailable. Use Sandbox Mode.', 'danger');
+        return;
+      }
+
+      const companyName = document.getElementById('reg-company-name').value;
+      const industry = document.getElementById('reg-industry').value;
+      const companyPhone = document.getElementById('reg-company-phone').value;
+      const companyAddress = document.getElementById('reg-company-address').value;
+      const userName = document.getElementById('reg-user-name').value;
+      const email = document.getElementById('reg-email').value;
+      const password = document.getElementById('reg-password').value;
+
+      if (password.length < 6) {
+        showAlert('Password must be at least 6 characters long.', 'danger');
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            companyName,
+            industry,
+            companyPhone,
+            companyAddress,
+            userName,
+            email,
+            password
+          })
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || 'Account registration failed.');
+        }
+
+        // Store Token & Session Details
+        localStorage.setItem('b2b_token', result.data.token);
+        localStorage.setItem('b2b_user', JSON.stringify(result.data.user));
+        localStorage.setItem('b2b_tenant', JSON.stringify(result.data.tenant));
+        localStorage.setItem('b2b_mock_mode', 'false');
+
+        showAlert('Account created! Initializing tenant container...', 'success');
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 1200);
+      } catch (err) {
+        showAlert(err.message, 'danger');
+      }
+    });
+
+    // Sandbox Fallback trigger
+    document.getElementById('btn-sandbox-fallback').addEventListener('click', () => {
+      localStorage.setItem('b2b_mock_mode', 'true');
+      localStorage.setItem('b2b_role', 'Tenant_Admin');
+      localStorage.setItem('b2b_username', 'Sandbox Admin');
+      localStorage.setItem('b2b_company', 'DecodeLabs Sandbox LLC');
+      window.location.href = '/';
+    });
+
+    // Init check
+    checkConnection();
+  </script>
+</body>
+</html>

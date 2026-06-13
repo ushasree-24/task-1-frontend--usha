@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DecodeLabs | B2B Logistics & Automated Inventory Dashboard</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+  <!-- Macro grid container -->
+  <div class="app-container">
+    
+    <!-- Header Landmark -->
+    <header class="top-nav">
+      <div class="nav-left">
+        <button id="menu-toggle" aria-label="Toggle Side Drawer" class="btn-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <span class="logo">Decode<span class="highlight">Labs</span></span>
+        <span class="app-tag">Logistics System</span>
+      </div>
+      <div class="nav-right">
+        <div class="tenant-badge">
+          <span class="badge-dot"></span>
+          <span id="tenant-name-display">Loading Tenant...</span>
+        </div>
+        <div class="user-profile">
+          <span id="user-role-display" class="role-pill">Staff</span>
+          <span id="user-name-display">Active Intern</span>
+        </div>
+        <button id="btn-logout" class="btn btn-danger-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem; border-radius: 6px; display: inline-flex; align-items: center; gap: 0.35rem; height: auto; margin-left: 0.25rem;">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar Landmark (Drawer) -->
+    <aside class="sidebar" id="sidebar-drawer">
+      <div class="sidebar-header">
+        <h3>Main Navigation</h3>
+        <button id="close-sidebar" class="btn-icon mobile-only">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="#dashboard" class="nav-link active" data-tab="dashboard">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+              <span>Dashboard Analytics</span>
+            </a>
+          </li>
+          <li>
+            <a href="#warehouses" class="nav-link" data-tab="warehouses">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              <span>Warehouses</span>
+            </a>
+          </li>
+          <li>
+            <a href="#inventory" class="nav-link" data-tab="inventory">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <span>Inventory List</span>
+            </a>
+          </li>
+          <li>
+            <a href="#orders" class="nav-link" data-tab="orders">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              <span>Purchase Orders</span>
+            </a>
+          </li>
+          <li>
+            <a href="#suppliers" class="nav-link" data-tab="suppliers">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <span>Suppliers</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <!-- User profile switch card in menu -->
+      <div class="user-switch-card">
+        <h4>Simulated Actor context</h4>
+        <p>Change your active operational role:</p>
+        <select id="simulated-role-selector" class="select-role">
+          <option value="Tenant_Admin">Tenant Admin (All Permits)</option>
+          <option value="Warehouse_Manager">Warehouse Manager</option>
+          <option value="Staff">Warehouse Staff</option>
+        </select>
+        <div class="system-status-indicator">
+          <span class="status-indicator-dot online"></span>
+          <span id="backend-status-text">Connecting to Node backend...</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area Landmark -->
+    <main class="main-content">
+      
+      <!-- Alert Banner Area (Top of Main) -->
+      <div id="notification-banner" class="alert-banner hidden">
+        <span class="alert-text"></span>
+        <button class="alert-close" id="close-banner-btn">&times;</button>
+      </div>
+
+      <!-- Dashboard Tab Section -->
+      <section id="dashboard-tab" class="tab-section active">
+        <div class="dashboard-header-block">
+          <h2>Analytical Control Panel</h2>
+          <p>Real-time telemetry and multi-tenant isolation monitor.</p>
+        </div>
+
+        <!-- 4 Metrics Grid -->
+        <div class="metrics-grid">
+          <article class="metric-card" id="metric-valuation">
+            <div class="metric-icon val-color">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+            <div class="metric-info">
+              <h3>$0.00</h3>
+              <p>Inventory Valuation</p>
+            </div>
+          </article>
+          <article class="metric-card" id="metric-stock">
+            <div class="metric-icon stock-color">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+            </div>
+            <div class="metric-info">
+              <h3>0</h3>
+              <p>Total Stock Items</p>
+            </div>
+          </article>
+          <article class="metric-card" id="metric-warnings">
+            <div class="metric-icon warning-color">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+            <div class="metric-info">
+              <h3>0</h3>
+              <p>Low Stock Alerts</p>
+            </div>
+          </article>
+          <article class="metric-card" id="metric-warehouses">
+            <div class="metric-icon wh-color">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            </div>
+            <div class="metric-info">
+              <h3>0</h3>
+              <p>Fulfillment Stations</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Analytical Content Layout Grid -->
+        <div class="analytics-content-grid">
+          
+          <!-- Capacity Utilization Block -->
+          <article class="content-card">
+            <div class="card-header">
+              <h3>Warehouse Storage Index</h3>
+              <span class="subtitle">Allocated stocks vs. Max capacity limits</span>
+            </div>
+            <div class="card-body" id="warehouse-usage-container">
+              <p class="empty-state">No warehouses defined. Add a warehouse below to begin tracking.</p>
+            </div>
+          </article>
+
+          <!-- Low Stock Warnings Alert Panel -->
+          <article class="content-card">
+            <div class="card-header">
+              <div class="header-with-badge">
+                <h3>Low Stock Warning Logs</h3>
+                <span class="pill-badge" id="low-stock-count-badge">0</span>
+              </div>
+              <span class="subtitle">Items below configured target thresholds</span>
+            </div>
+            <div class="card-body">
+              <div class="table-scroll-container">
+                <table class="dashboard-table">
+                  <thead>
+                    <tr>
+                      <th>SKU</th>
+                      <th>Description</th>
+                      <th>Warehouse</th>
+                      <th>Stock Status</th>
+                      <th>Threshold</th>
+                      <th>Supplier</th>
+                    </tr>
+                  </thead>
+                  <tbody id="low-stock-table-body">
+                    <tr>
+                      <td colspan="6" class="empty-table-state">No items are currently below thresholds.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Automation & Actions Section -->
+        <div class="action-dock-header">
+          <h3>Simulation & Manual Adjustments Dock</h3>
+          <p>Quick operational tools to mutate database records and trigger the automation cron scan.</p>
+        </div>
+        
+        <div class="action-dock">
+          <button id="btn-seed-data" class="btn btn-primary-outline">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="btn-svg"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            Seed Sample Data
+          </button>
+          
+          <button id="btn-add-warehouse" class="btn btn-secondary-outline">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="btn-svg"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+            Add Warehouse
+          </button>
+
+          <button id="btn-add-item" class="btn btn-secondary-outline">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="btn-svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            Add Inventory Item
+          </button>
+
+          <button id="btn-trigger-cron" class="btn btn-accent">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="btn-svg"><path d="M23 4v6h-6M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            Run Low Stock Cron Scan
+          </button>
+
+          <button id="btn-reset-db" class="btn btn-danger-outline">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="btn-svg"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            Wipe DB Records
+          </button>
+        </div>
+      </section>
+
+      <!-- Warehouses Tab Section -->
+      <section id="warehouses-tab" class="tab-section">
+        <div class="dashboard-header-block flex-between">
+          <div>
+            <h2>Fulfillment Stations (Warehouses)</h2>
+            <p>View and manage physical locations holding inventory.</p>
+          </div>
+          <button class="btn btn-accent btn-trigger-add-wh">Create Warehouse</button>
+        </div>
+        <div class="table-scroll-container">
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th>Warehouse Name</th>
+                <th>City & State</th>
+                <th>Zip Code</th>
+                <th>Capacity Occupancy</th>
+                <th>Max Capacity Bound</th>
+                <th>Fulfillment Index</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="warehouses-list-body">
+              <tr>
+                <td colspan="6" class="empty-table-state">Loading warehouses...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Inventory Tab Section -->
+      <section id="inventory-tab" class="tab-section">
+        <div class="dashboard-header-block flex-between">
+          <div>
+            <h2>Inventory Stock Master Ledger</h2>
+            <p>Maintain alphanumeric SKUs, valuation prices, and warehouse mappings.</p>
+          </div>
+          <button class="btn btn-accent btn-trigger-add-item">Register Stock SKU</button>
+        </div>
+        <div class="table-scroll-container">
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th>SKU Code</th>
+                <th>Description</th>
+                <th>Holding Warehouse</th>
+                <th>Available Units</th>
+                <th>Low Threshold</th>
+                <th>Valuation (Unit)</th>
+                <th>Supplier Link</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-list-body">
+              <tr>
+                <td colspan="8" class="empty-table-state">Loading inventory ledger...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Orders Tab Section -->
+      <section id="orders-tab" class="tab-section">
+        <div class="dashboard-header-block flex-between">
+          <div>
+            <h2>Purchase Orders Registry</h2>
+            <p>Trace draft procurement triggers and mark items as fulfilled to restock inventories.</p>
+          </div>
+          <button class="btn btn-accent btn-trigger-add-order">Create Manual PO</button>
+        </div>
+        <div class="table-scroll-container">
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th>PO Number</th>
+                <th>Supplier Vendor</th>
+                <th>Items Mapping Count</th>
+                <th>Grand Total Cost</th>
+                <th>Purchase Status</th>
+                <th>Created Timestamp</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-list-body">
+              <tr>
+                <td colspan="7" class="empty-table-state">Loading purchase order log...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Suppliers Tab Section -->
+      <section id="suppliers-tab" class="tab-section">
+        <div class="dashboard-header-block flex-between">
+          <div>
+            <h2>Supplier Vendors</h2>
+            <p>Manage verified contact records and contract metadata parameters.</p>
+          </div>
+          <button class="btn btn-accent btn-trigger-add-supplier">Register Supplier</button>
+        </div>
+        <div class="table-scroll-container">
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th>Supplier Name</th>
+                <th>Email Address</th>
+                <th>Phone Number</th>
+                <th>Physical Address</th>
+                <th>Rating</th>
+                <th>Lead Time (Days)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="suppliers-list-body">
+              <tr>
+                <td colspan="7" class="empty-table-state">Loading suppliers ledger...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Dynamic Form Overlay Modal (Glassmorphic) -->
+      <div id="form-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3 id="modal-title">Form Title</h3>
+            <button id="close-modal-btn" class="btn-icon">&times;</button>
+          </div>
+          <form id="dynamic-dashboard-form">
+            <div class="modal-body" id="modal-form-content">
+              <!-- Dynamically populated fields -->
+            </div>
+            <div class="modal-footer">
+              <button type="button" id="modal-cancel-btn" class="btn btn-danger-outline">Cancel</button>
+              <button type="submit" id="modal-submit-btn" class="btn btn-accent">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- Terminal Footer Element Landmark -->
+    <footer class="terminal-footer">
+      <div class="terminal-header">
+        <div class="window-buttons">
+          <span class="win-btn red"></span>
+          <span class="win-btn yellow"></span>
+          <span class="win-btn green"></span>
+        </div>
+        <div class="terminal-title">DECODELABS SYSTEM CONSOLE DAEMON (LOGS)</div>
+        <button id="clear-terminal" class="btn-clear-term">Clear Logs</button>
+      </div>
+      <div class="terminal-body" id="terminal-log-output">
+        <div class="terminal-line system-line">[SYSTEM INFO] DecodeLabs B2B Logistics Dashboard Initialized.</div>
+        <div class="terminal-line system-line">[SYSTEM INFO] Local time: 2026-06-11 19:18:35. Running in mock-fallback interface.</div>
+        <div class="terminal-line cmd-line">&gt; systemctl start logistics-daemon</div>
+        <div class="terminal-line info-line">[DAEMON] Listening for multi-tenant logistics transactions...</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Vanilla Javascript Entry Point (Using src path in Vite) -->
+  <script type="module" src="src/js/app.js"></script>
+</body>
+</html>
